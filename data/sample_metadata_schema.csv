@@ -1,0 +1,5 @@
+column_name,type
+age,numeric
+sex,categorical
+anatomical_site,categorical
+lesion_type,categorical

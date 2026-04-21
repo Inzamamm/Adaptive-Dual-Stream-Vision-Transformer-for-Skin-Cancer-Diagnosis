@@ -1,0 +1,77 @@
+project_name: adaptive_dual_stream_skin
+output_dir: outputs
+
+seed: 42
+device: cuda
+
+training:
+  epochs: 30
+  batch_size: 16
+  num_workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 7
+  lambda_consistency: 0.5
+  amp: false
+
+model:
+  image_size: 224
+  patch_size: 16
+  in_channels: 3
+  embed_dim: 256
+  image_depth: 6
+  metadata_depth: 2
+  num_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.1
+  attn_dropout: 0.1
+  num_classes_isic: 8
+  num_classes_pad: 6
+  metadata_hidden_dim: 256
+  use_cls_token: false
+
+data:
+  isic:
+    csv_path: data/isic2019.csv
+    image_root: data/isic2019_images
+    label_col: label
+    image_col: image_path
+  pad:
+    csv_path: data/padufes20.csv
+    image_root: data/padufes20_images
+    label_col: label
+    image_col: image_path
+    metadata_columns:
+      - age
+      - sex
+      - anatomical_site
+      - lesion_type
+      - background_father
+      - background_mother
+      - pesticide
+      - skin_cancer_history
+      - cancer_history
+      - has_piped_water
+      - has_sewage_system
+      - fitspatrick
+      - region
+      - diameter_1
+      - diameter_2
+      - itch
+      - grew
+      - hurt
+      - changed
+      - bleed
+      - elevation
+
+augmentation:
+  train_horizontal_flip: 0.5
+  train_vertical_flip: 0.2
+  train_rotation_degrees: 15
+  color_jitter_brightness: 0.1
+  color_jitter_contrast: 0.1
+
+evaluation:
+  average: macro
+  save_confusion_matrix: true
+  save_roc: true
